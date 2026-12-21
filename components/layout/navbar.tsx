@@ -42,7 +42,7 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="w-full bg-white px-4 lg:py-6  py-2  lg:px-6">
+    <nav className="w-full bg-transparent px-4 lg:py-6  py-2  lg:px-6">
       <div className="max-w-[95%] mx-auto flex items-center  justify-between ">
         {/* Name (Left Side) */}
         <motion.div

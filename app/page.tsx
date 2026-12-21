@@ -1,10 +1,9 @@
-import Navbar from "@/components/layout/navbar";
-import Image from "next/image";
+import Hero from "@/components/sections/hero";
 
 export default function Home() {
   return (
-    <div  className="w-full min-h-screen p-2  ">
-      <Navbar />
+    <div  className="w-full min-h-screen px-2 py-0  ">
+      <Hero   />
     </div>
   );
 }

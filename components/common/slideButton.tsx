@@ -1,0 +1,110 @@
+"use client"
+import React, { useState } from "react";
+import { motion, type Transition, type Variants } from "framer-motion";
+import { Button } from "../ui/button";
+
+const SlideButton = ({
+  text,
+  bgColor,
+  textColor,
+  arrowColor,
+  arrowBg,
+}: {
+  text: string;
+  bgColor: string;
+  textColor: string;
+  arrowColor: string;
+  arrowBg: string;
+}) => {
+  const [hovered, setHovered] = useState(false);
+
+  // Fast timer-like snappy transition
+  const fastTransition: Transition = {
+    duration: 0.50,
+    ease: [0.22, 1, 0.36, 1],
+  };
+
+  // Original arrow exits to right
+  const arrowVariants: Variants = {
+    rest: { x: 0, opacity: 1 },
+    hover: { x: "120%", opacity: 0 },
+  };
+
+  // Duplicate arrow enters from left
+  const cloneVariants: Variants = {
+    rest: { x: "-120%", opacity: 0 },
+    hover: { x: 0, opacity: 1 },
+  };
+
+  // Reusable arrow SVG
+  const ArrowSvg = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="17.556"
+      height="14.728"
+      fill="none"
+      overflow="visible"
+    >
+      <path
+        d="M 15.556 6.364 L 0 6.364 M 9.192 0 L 15.556 6.364 L 9.192 12.728"
+        fill="transparent"
+        strokeWidth="2"
+        stroke={arrowColor}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+
+  return (
+    <Button
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{ "--btn-bg": bgColor } as React.CSSProperties}
+      className="group relative w-55 h-13 rounded-full flex items-center justify-between px-3 cursor-pointer overflow-hidden bg-[var(--btn-bg)] hover:bg-black transition-colors duration-500 ease-in-out"
+    >
+      {/* Text (static) */}
+      <div>
+        <p
+          style={{ color: textColor }}
+          className="font-primary font-semibold text-lg whitespace-nowrap"
+        >
+          {text}
+        </p>
+      </div>
+
+      {/* Arrow Circle (static) */}
+      <div
+        style={{ backgroundColor: arrowBg }}
+        className="relative w-9 h-9 rounded-full flex items-center justify-center"
+      >
+        {/* Masked wrapper for roll-right animation */}
+        <span className="relative inline-flex w-[17.556px] h-[14.728px] overflow-hidden items-center justify-center">
+          
+          {/* Original Arrow (rolls out right) */}
+          <motion.span
+            className="block"
+            variants={arrowVariants}
+            animate={hovered ? "hover" : "rest"}
+            transition={fastTransition}
+          >
+            <ArrowSvg />
+          </motion.span>
+
+          {/* Duplicate Arrow (rolls in from left) */}
+          <motion.span
+            className="absolute inset-0 flex items-center justify-center"
+            variants={cloneVariants}
+            animate={hovered ? "hover" : "rest"}
+            transition={fastTransition}
+          >
+            <ArrowSvg />
+          </motion.span>
+
+        </span>
+      </div>
+    </Button>
+  );
+};
+
+export default SlideButton;
