@@ -91,7 +91,6 @@ const About = () => {
         key={item.id}
         className="border-b border-neutral-300/80 py-5 sm:py-6 first:pt-0"
       >
-        {/* Accordion Header */}
         <button
           type="button"
           onClick={() => toggleAccordion(item.id)}
@@ -104,9 +103,7 @@ const About = () => {
             >
               {item.number}
             </span>
-
-            {/* Title */}
-            <span className="font-primary font-medium text-xl  lg:text-[34px] text-black leading-none">
+            <span className="font-primary font-medium text-xl  lg:text-[26px] text-black leading-none">
               {item.title}
             </span>
           </div>
