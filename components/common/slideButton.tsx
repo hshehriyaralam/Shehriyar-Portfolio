@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { motion, type Transition, type Variants } from "framer-motion";
 import { Button } from "../ui/button";
+import type { SlideButtonProps } from "@/types/section";
 
 const SlideButton = ({
   text,
@@ -9,13 +10,7 @@ const SlideButton = ({
   textColor,
   arrowColor,
   arrowBg,
-}: {
-  text: string;
-  bgColor: string;
-  textColor: string;
-  arrowColor: string;
-  arrowBg: string;
-}) => {
+}: SlideButtonProps) => {
   const [hovered, setHovered] = useState(false);
 
   // Fast timer-like snappy transition

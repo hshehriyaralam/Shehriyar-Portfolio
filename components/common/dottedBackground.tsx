@@ -1,11 +1,12 @@
 import React from "react";
+import type { DottedBackgroundProps } from "@/types/section";
 
 const DottedBackground = ({
   children,
   className = "",
   style = {},
   invert = false,
-}: any) => {
+}: DottedBackgroundProps) => {
   // Normal (Light) Mode
   if (!invert) {
     return (
@@ -28,7 +29,7 @@ const DottedBackground = ({
   // Dark / Inverted Mode 
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
+      className={`relative overflow-clip ${className}`}
       style={style}
     >
       {/* Inverted Background Layer */}

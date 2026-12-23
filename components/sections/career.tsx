@@ -4,49 +4,12 @@ import Image from "next/image";
 import { AnimatePresence, motion, useScroll, type Variants } from "framer-motion";
 import SlideButton from "../common/slideButton";
 import shortCicle from "@/public/images/ellipse-17.png";
-import XeverseLogo from "@/public/image/xeverse_logo.jpg";
-import expLetterImg1 from "@/public/image/Internship_Completion.jpg";
-import expLetterImg2 from "@/public/image/Junior_Software_Engineer_Experience.jpg";
 import Link from "next/link";
+import { careerData, careerSection, socialLinks } from "@/components/data/data";
+import type { ImageSource } from "@/types/section";
 
-type CareerItem = {
-  id: number;
-  role: string;
-  company: string;
-  startYear: string;
-  endYear: string;
-  logo: any;
-  experienceLetterImage?: any;
-  experienceLetterLabel?: string;
-  experienceLetterLink?: string;
-};
-
-const careerData: CareerItem[] = [
-  {
-    id: 1,
-    role: "Software Engineer Intern",
-    company: "Xeverse",
-    startYear: "March 2026",
-    endYear: "May 2026",
-    logo: XeverseLogo,
-    experienceLetterImage: expLetterImg1,
-    experienceLetterLabel: "Experience Letter",
-    experienceLetterLink: "#",
-  },
-  {
-    id: 2,
-    role: "Junior Software Engineer",
-    company: "Xeverse",
-    startYear: "April 2026",
-    endYear: "Nov 2026",
-    logo: XeverseLogo,
-    experienceLetterImage: expLetterImg2,
-    experienceLetterLabel: "Experience Letter",
-    experienceLetterLink: "#",
-  },
-];
-
-const getImgSrc = (img: any) => (typeof img === "string" ? img : img?.src);
+const getImgSrc = (img: ImageSource) =>
+  typeof img === "string" ? img : img.src;
 
 const Career = () => {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -74,7 +37,6 @@ const Career = () => {
     <section className="relative w-full max-w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 overflow-hidden">
       <div className="max-w-[95%] xl:max-w-[88%] mx-auto">
         
-        {/* Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -84,18 +46,16 @@ const Career = () => {
           className="flex flex-col items-center text-center"
         >
           <span className="bg-white text-neutral-700 font-primary text-sm sm:text-base font-medium px-5 py-1.5 rounded-full shadow-sm">
-            Career
+            {careerSection.label}
           </span>
           <h2 className="font-primary text-black/80 font-semibold text-4xl sm:text-5xl lg:text-[60px] leading-tight tracking-tight mt-4">
-            My Way
+            {careerSection.heading}
           </h2>
           <p className="font-primary text-base lg:text-xl text-neutral-700 mt-4 max-w-[420px] leading-relaxed">
-            The journey to becoming who I am today wasn’t easy, and I look back
-            on every step with love. Below are my key roles.
+            {careerSection.description}
           </p>
         </motion.div>
 
-        {/* Timeline */}
         <div ref={timelineRef} className="relative mt-14 sm:mt-16 lg:mt-24">
           <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-neutral-300" />
           <motion.div
@@ -106,6 +66,7 @@ const Career = () => {
           <div className="flex flex-col gap-7 lg:gap-14 relative z-10">
             {careerData.map((item, index) => {
               const isLeft = index % 2 === 0;
+              const experienceLetterImage = item.experienceLetterImage;
 
               return (
                 <div key={item.id} className="relative flex justify-center lg:block">
@@ -127,13 +88,8 @@ const Career = () => {
                       isLeft ? "lg:mr-auto" : "lg:ml-auto"
                     }`}
                   >
-                    {/* Card Inner: Mobile = Column Centered, Desktop = Row */}
                     <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 sm:gap-4 text-center sm:text-left">
-                      
-                      {/* Left Section: Logo + Role/Company + Dates Under Company */}
                       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                        
-                        {/* Rotating Ring + Logo */}
                         <div className="relative w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 sm:mt-1">
                           <motion.div
                             animate={{ rotate: 360 }}
@@ -163,7 +119,6 @@ const Career = () => {
                           </div>
                         </div>
 
-                        {/* Role + Company + Dates */}
                         <div className="min-w-0 flex flex-col items-center sm:items-start">
                           <h3 className="font-primary font-medium text-black text-base sm:text-lg lg:text-[20px] leading-snug">
                             {item.role}
@@ -172,7 +127,6 @@ const Career = () => {
                             {item.company}
                           </p>
 
-                          {/* Dates under Company */}
                           <div className="mt-1.5 flex items-center justify-center sm:justify-start gap-1.5 font-primary font-medium text-black text-xs sm:text-sm lg:text-base whitespace-nowrap">
                             <span>{item.startYear}</span>
                             <span className="text-neutral-400">→</span>
@@ -181,18 +135,17 @@ const Career = () => {
                         </div>
                       </div>
 
-                      {/* Right / Bottom Section: Certification / Experience Letter Image */}
-                      {item.experienceLetterImage && (
+                      {experienceLetterImage && (
                         <button
                           type="button"
                           onClick={() =>
-                            setSelectedImage(getImgSrc(item.experienceLetterImage))
+                            setSelectedImage(getImgSrc(experienceLetterImage))
                           }
                           className="group/doc flex flex-col items-center sm:items-end gap-1.5 cursor-pointer shrink-0 sm:pt-1"
                         >
                           <div className="relative w-28 h-20 sm:w-32 sm:h-[88px] rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100 shadow-sm transition-transform duration-200 group-hover/doc:scale-105 group-hover/doc:shadow-md">
                             <Image
-                              src={getImgSrc(item.experienceLetterImage)}
+                              src={getImgSrc(experienceLetterImage)}
                               alt={item.experienceLetterLabel || "Experience Letter"}
                               fill
                               className="object-cover"
@@ -217,7 +170,6 @@ const Career = () => {
           </div>
         </div>
 
-        {/* CTA */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -228,10 +180,10 @@ const Career = () => {
         >
           <Link
             target="_blank"
-            href={"https://www.linkedin.com/in/shehriyar-alam-4178642bb"}
+            href={socialLinks[0].url}
           >
             <SlideButton
-              text="View Full Career"
+              text={careerSection.fullCareerLabel}
               bgColor="#000000"
               textColor="#FFFFFF"
               arrowBg="#FFFFFF"
@@ -241,7 +193,6 @@ const Career = () => {
         </motion.div>
       </div>
 
-      {/* Modal */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div

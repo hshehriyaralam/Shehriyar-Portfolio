@@ -1,0 +1,175 @@
+"use client";
+
+import Image from "next/image";
+import { motion, type Variants } from "framer-motion";
+import {
+  certificationData,
+  certificationSection,
+} from "@/components/data/data";
+import type { ImageSource } from "@/types/section";
+
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (index: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      delay: index * 0.1,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
+
+const getImgSrc = (image: ImageSource) =>
+  typeof image === "string" ? image : image.src;
+
+const Certifications = () => (
+  <section className="w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 font-primary">
+    <div className="max-w-[95%] xl:max-w-[88%] mx-auto">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={fadeUp}
+        className="flex flex-col items-center text-center"
+      >
+        <span className="bg-white text-neutral-700 font-primary text-sm sm:text-base font-medium px-5 py-1.5 rounded-full shadow-sm">
+          {certificationSection.label}
+        </span>
+        <h2 className="font-primary text-black/80 font-semibold text-4xl sm:text-5xl lg:text-[60px] leading-tight tracking-tight mt-4">
+          {certificationSection.heading}
+        </h2>
+        <p className="font-primary text-base lg:text-xl text-neutral-700 mt-4 max-w-[520px] leading-relaxed">
+          {certificationSection.description}
+        </p>
+      </motion.div>
+
+      {certificationData.length ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 mt-12 sm:mt-16">
+          {certificationData.map((item, index) => (
+            <motion.article
+              key={item.id}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              custom={index}
+              variants={fadeUp}
+              className="rounded-[22px] bg-white p-5 sm:p-7 shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="flex items-center gap-3">
+                <div className="relative w-12 h-12 rounded-full bg-[#F1F2F4] overflow-hidden flex items-center justify-center shrink-0 text-neutral-700 font-medium">
+                  {item.issuingOrganizationLogo ? (
+                    <Image
+                      src={getImgSrc(item.issuingOrganizationLogo)}
+                      alt={`${item.issuingOrganization} logo placeholder`}
+                      fill
+                      sizes="48px"
+                      className="object-contain p-1"
+                    />
+                  ) : (
+                    item.issuingOrganization.charAt(0)
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-primary font-medium text-black text-lg sm:text-xl leading-snug">
+                    {item.name}
+                  </h3>
+                  <p className="font-primary text-neutral-600 text-sm sm:text-base mt-1">
+                    {item.issuingOrganization}
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl border border-neutral-200 bg-[#F1F2F4]">
+                {item.certificateImage ? (
+                  <Image
+                    src={getImgSrc(item.certificateImage)}
+                    alt={`${item.name} certificate placeholder`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-sm text-neutral-500">
+                    {certificationSection.certificateImageLabel}
+                  </div>
+                )}
+              </div>
+
+              {(item.issueDate || item.expirationDate || item.doesNotExpire) && (
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-5 text-sm">
+                  {item.issueDate && (
+                    <div>
+                      <dt className="text-neutral-500">
+                        {certificationSection.issueDateLabel}
+                      </dt>
+                      <dd className="text-neutral-800">{item.issueDate}</dd>
+                    </div>
+                  )}
+                  {(item.expirationDate || item.doesNotExpire) && (
+                    <div>
+                      <dt className="text-neutral-500">
+                        {certificationSection.expirationDateLabel}
+                      </dt>
+                      <dd className="text-neutral-800">
+                        {item.doesNotExpire
+                          ? certificationSection.noExpirationLabel
+                          : item.expirationDate}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+
+              {item.credentialId && (
+                <p className="mt-4 text-sm break-all">
+                  <span className="text-neutral-500">
+                    {certificationSection.credentialIdLabel}:{" "}
+                  </span>
+                  <span className="text-neutral-800">{item.credentialId}</span>
+                </p>
+              )}
+
+              {item.credentialUrl && (
+                <a
+                  href={item.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm font-medium text-neutral-800 underline underline-offset-4 break-all"
+                >
+                  {certificationSection.credentialUrlLabel}
+                </a>
+              )}
+
+              {!!item.skills?.length && (
+                <div className="mt-5">
+                  <p className="font-primary text-xs font-medium uppercase tracking-wide text-neutral-500">
+                    {certificationSection.skillsLabel}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {item.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full bg-[#F1F2F4] px-3 py-1 text-xs sm:text-sm text-neutral-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.article>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-12 sm:mt-16 rounded-[22px] bg-white px-5 py-8 text-center font-primary text-sm sm:text-base text-neutral-500 shadow-sm">
+          {certificationSection.emptyMessage}
+        </p>
+      )}
+    </div>
+  </section>
+);
+
+export default Certifications;

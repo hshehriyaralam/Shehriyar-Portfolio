@@ -2,49 +2,49 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Transition } from "framer-motion";
+import type { RollingTextProps } from "@/types/section";
+import { navigationData } from "@/components/data/data";
+
+const fastTransition: Transition = {
+  duration: 0.3,
+  ease: [0.22, 1, 0.36, 1],
+};
+
+const textVariants = {
+  rest: { y: 0, opacity: 1 },
+  hover: { y: "-110%", opacity: 0 },
+};
+
+const cloneVariants = {
+  rest: { y: "110%", opacity: 0 },
+  hover: { y: 0, opacity: 1 },
+};
+
+const RollingText = ({ text }: RollingTextProps) => (
+  <span className="relative inline-block overflow-hidden leading-tight py-[2px]">
+    <motion.span
+      className="block"
+      variants={textVariants}
+      transition={fastTransition}
+    >
+      {text}
+    </motion.span>
+    <motion.span
+      className="absolute inset-0 block"
+      variants={cloneVariants}
+      transition={fastTransition}
+    >
+      {text}
+    </motion.span>
+  </span>
+);
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const navLinks = ["About", "Projects", "Career", "Blog"];
-
-  const fastTransition: Transition = {
-    duration: 0.3,
-    ease: [0.22, 1, 0.36, 1],
-  };
-
-  const textVariants = {
-    rest: { y: 0, opacity: 1 },
-    hover: { y: "-110%", opacity: 0 },
-  };
-
-  const cloneVariants = {
-    rest: { y: "110%", opacity: 0 },
-    hover: { y: 0, opacity: 1 },
-  };
-
-  const RollingText = ({ text }: { text: string }) => (
-    <span className="relative inline-block overflow-hidden leading-tight py-[2px]">
-      <motion.span
-        className="block"
-        variants={textVariants}
-        transition={fastTransition}
-      >
-        {text}
-      </motion.span>
-      <motion.span
-        className="absolute inset-0 block"
-        variants={cloneVariants}
-        transition={fastTransition}
-      >
-        {text}
-      </motion.span>
-    </span>
-  );
 
   return (
-    <nav className="w-full bg-transparent px-4 lg:py-6  py-2  lg:px-6">
+    <nav className="mobile-navbar-enter fixed inset-x-0 top-0 z-50 w-full bg-white/95 px-4 py-2 shadow-sm backdrop-blur-sm md:static md:z-auto md:bg-transparent md:shadow-none md:backdrop-blur-none lg:py-6 lg:px-6">
       <div className="max-w-[95%] mx-auto flex items-center  justify-between ">
-        {/* Name (Left Side) */}
         <motion.div
           initial="rest"
           animate="rest"
@@ -52,11 +52,10 @@ export default function Navbar() {
           className="cursor-pointer lg:text-[28px] text-2xl text-black font-medium font-primary"
         >
           <h2 className="m-0">
-            <RollingText text="Shehriyar" />
+            <RollingText text={navigationData.name} />
           </h2>
         </motion.div>
 
-        {/* 2-Line Hamburger (Mobile Only) */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden flex flex-col items-center justify-center gap-1.5 cursor-pointer z-50"
@@ -74,10 +73,9 @@ export default function Navbar() {
           />
         </button>
 
-        {/* Desktop Links + Separate Contact Div */}
         <div className="hidden md:flex items-center gap-20  mx-15">
           <ul className="flex items-center gap-6 md:gap-8  ">
-            {navLinks.map((link) => (
+            {navigationData.links.map((link) => (
               <motion.li
                 key={link}
                 initial="rest"
@@ -87,7 +85,6 @@ export default function Navbar() {
               >
                 <RollingText text={link} />
 
-                {/* Down Arrow SVG */}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="11.036"
@@ -108,14 +105,13 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Separate Contact Div */}
           <motion.div
             initial="rest"
             animate="rest"
             whileHover="hover"
             className="group flex items-center gap-2  text-xl font-medium font-primary cursor-pointer"
           >
-            <RollingText text="Contacts" />
+            <RollingText text={navigationData.contactLabel} />
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="11.036"
@@ -145,7 +141,7 @@ export default function Navbar() {
             transition={{ duration: 0.35, ease: "easeOut" }}
             className="md:hidden mt-4 flex flex-col items-center justify-center  bg-white relative z-40"
           >
-            {[...navLinks, "Contacts"].map((link) => (
+            {[...navigationData.links, navigationData.contactLabel].map((link) => (
               <motion.div
                 key={link}
                 initial="rest"

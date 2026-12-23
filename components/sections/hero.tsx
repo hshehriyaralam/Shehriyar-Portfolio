@@ -1,73 +1,57 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import DottedBackground from "../common/dottedBackground";
 import Navbar from "../layout/navbar";
 import SlideButton from "../common/slideButton";
 import circleOne from "@/public/images/ellipse-bigger.png";
 import circlTwo from "@/public/images/ellipse-biggest.png";
 import profileImage from "@/public/image/shehriyar_profile.jpg";
-import avtar from "@/public/images/testimonial-rinkzjllo-3.png";
+import { heroData } from "@/components/data/data";
+
+const fadeInOut: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 
 const Hero = () => {
-  const trustedAvatars = [avtar, avtar, avtar, avtar];
-
   return (
     <DottedBackground className="w-full max-w-full min-h-[800px] bg-white overflow-hidden">
       <Navbar />
-      <div className="max-w-[100%] xl:max-w-[90%] mx-auto pt-8 pb-16 flex flex-col lg:flex-row items-center justify-between gap-12">
-        <div className="order-2 lg:order-1 w-full lg:w-[50%] flex flex-col items-center lg:items-start lg:justify-center">
+      <div className="max-w-[100%] xl:max-w-[90%] mx-auto pt-20 md:pt-8 pb-16 flex flex-col lg:flex-row items-center justify-between gap-12">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.2 }}
+          variants={fadeInOut}
+          className="order-2 lg:order-1 w-full lg:w-[50%] flex flex-col items-center lg:items-start lg:justify-center"
+        >
           <div className="w-full">
             <div className="font-primary text-black font-semibold text-5xl lg:text-[78px] 
             leading-[1.05] tracking-tight text-center lg:text-left ">
-              <p>Shehriyar</p>
-              <p>Alam</p>
+              {heroData.nameLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
             </div>
             <p className="font-primary text-[22px] text-neutral-700 leading-relaxed mt-6 max-w-[540px] mx-auto lg:mx-0 text-center lg:text-left">
-              I build businesses and help entrepreneurs grow theirs through
-              strong strategy, practical insights, and real-world experience.
+              {heroData.description}
             </p>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6">
-            
             <SlideButton
-              text="Let's connect"
+              text={heroData.connectLabel}
               bgColor="#000000"
               textColor="#FFFFFF"
               arrowBg="#FFFFFF"
               arrowColor="#000000"
             />
-
-            {/* social proofing batch  */}
-            {/* <div className="flex items-center gap-3">
-              <div className="flex items-center -space-x-3">
-                {trustedAvatars.map((src, index) => (
-                  <Image
-                    key={index}
-                    src={src}
-                    alt={`Trusted user ${index + 1}`}
-                    width={40}
-                    height={40}
-                    className="w-10 h-10 rounded-full border-2 border-white object-cover bg-neutral-200"
-                  />
-                ))}
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-0.5 text-[#F5B301] text-sm">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i}>★</span>
-                  ))}
-                </div>
-                <span className="text-xs sm:text-sm text-neutral-600 font-primary">
-                  Trusted by businesses
-                </span>
-              </div>
-
-            </div> */}
           </div>
-
-        </div>
+        </motion.div>
         <div className="order-1 lg:order-2 w-full lg:w-[50%] relative flex items-center justify-center min-h-[440px] sm:min-h-[560px]">
           
           <motion.div
@@ -97,15 +81,21 @@ const Hero = () => {
               className="w-full h-full object-contain"
             />
           </motion.div>
-          <div className="relative z-10 w-[290px] h-[290px] sm:w-[410px] sm:h-[410px] rounded-full overflow-hidden bg-neutral-800 shadow-lg">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-[290px] h-[290px] sm:w-[410px] sm:h-[410px] rounded-full overflow-hidden bg-neutral-800 shadow-lg"
+          >
             <Image
               src={profileImage}
-              alt="Shehriyar Alam"
+              alt={heroData.name}
               fill
               priority
               className="object-cover"
             />
-          </div>
+          </motion.div>
 
           <motion.div
             initial={{ rotate: 15, opacity: 0, scale: 0.96 }}
@@ -117,25 +107,16 @@ const Hero = () => {
             }}
             className="absolute inset-0 z-20 pointer-events-none select-none"
           >
-            <span className="absolute top-[0%] right-[24%] bg-[#9FB6C6] text-white font-primary text-sm sm:text-base font-medium px-5 py-2 rounded-full shadow-sm">
-              Full Stack Developer
-            </span>
-
-            <span className="absolute top-[18%] left-[4%] sm:left-[8%] bg-[#F3F3F3] text-black font-primary text-sm sm:text-base font-medium px-5 py-2 rounded-full shadow-md">
-              Frontend Development
-            </span>
-
-            <span className="absolute bottom-[4%] sm:bottom-[5%] left-[20%] bg-[#DFF25E] text-black font-primary text-sm sm:text-base font-medium px-5 py-2 rounded-full shadow-sm">
-              Backend Development
-            </span>
-
-            <span className="absolute bottom-[18%] right-[2%] sm:right-[6%] bg-[#9B6B9E] text-white font-primary text-sm sm:text-base font-medium px-5 py-2 rounded-full shadow-sm">
-              Problem Solver
-            </span>
+            {heroData.skills.map((skill) => (
+              <span
+                key={skill.label}
+                className={`absolute font-primary text-sm sm:text-base font-medium px-5 py-2 rounded-full shadow-sm ${skill.className}`}
+              >
+                {skill.label}
+              </span>
+            ))}
           </motion.div>
-
         </div>
-
       </div>
     </DottedBackground>
   );

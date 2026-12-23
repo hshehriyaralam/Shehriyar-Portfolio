@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Personal - Portfolio",
+  title: "Shehriyar Alam - Portfolio",
+  description: "Shehriyar Alam - Professional Portfolio",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,48 +1,27 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Headings from "../common/headings";
 import qouteIcon from "@/public/images/qoute.png";
 import ImageOne from "@/public/images/photo-personal-fx1qtlksr-3.png";
 import ImageTwo from "@/public/images/photo-personal-fx1qtlksr.png";
 import ImageThree from "@/public/images/photo-personal-fx1qtlksr-2.png";
 import ImageFour from "@/public/images/photo-personal-fx1qtlksr-4.png";
+import { aboutSection, accordionData } from "@/components/data/data";
 
-const accordionData = [
-  {
-    id: 1,
-    number: "1",
-    title: "Frontend Development",
-    badgeBg: "#D1D5DB",
-    content:
-      "I build responsive, modern, and user-friendly interfaces using React.js, JavaScript, and modern frontend technologies.",
-  },
-  {
-    id: 2,
-    number: "2",
-    title: "Backend Development",
-    badgeBg: "#9FB6C6",
-    content:
-      "I develop robust server-side applications, REST APIs, and backend systems to power seamless web experiences.",
-  },
-  {
-    id: 3,
-    number: "3",
-    title: "Database Management",
-    badgeBg: "#DFF25E",
-    content:
-      "I design and manage efficient databases, ensuring secure data storage, smooth operations, and reliable performance.",
-  },
-  {
-    id: 4,
-    number: "4",
-    title: "Full Stack Solutions",
-    badgeBg: "#9B6B9E",
-    content:
-      "I develop end-to-end web applications, combining frontend and backend technologies to deliver scalable digital solutions.",
-  },
-];
+const fadeInOut: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (index: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      delay: index * 0.08,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  }),
+};
 
 const About = () => {
   const [openId, setOpenId] = useState<number | null>(1);
@@ -57,31 +36,33 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="flex  flex-col lg:items-start items-center">
             <Headings
-              batch="About Me"
-              heading="Hello, I’m  Shehriyar"
-              description="Discover my skills, projects, and expertise in building modern web applications."
+              batch={aboutSection.label}
+              heading={aboutSection.heading}
+              description={aboutSection.description}
             />
-            <div className="mt-8 h-16 sm:h-20 w-40 sm:w-48 relative">
-              {/* <Image
-                src={signatureImg}
-                alt="Signa  ture"
-                fill
-                className="object-contain object-left"
-              /> */}
-              {/* Placeholder (jab tak signature image nahi lagate) */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.2 }}
+              variants={fadeInOut}
+              className="mt-8 h-16 sm:h-20 w-40 sm:w-48 relative"
+            >
               <span className="font-primary italic text-3xl text-black/80">
                 Shehriyar
               </span>
-            </div>
+            </motion.div>
           </div>
-
-
           <div className="w-full">
             {accordionData.map((item) => {
               const isOpen = openId === item.id;
               return (
-                <div
+                <motion.div
                   key={item.id}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: false, amount: 0.2 }}
+                  custom={item.id - 1}
+                  variants={fadeInOut}
                   className="border-b border-neutral-300/80 py-5 sm:py-6 first:pt-0"
                 >
                   <button
@@ -131,28 +112,35 @@ const About = () => {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
 
-        {/* ================= BOTTOM PART: Mission Quote & Polaroids ================= */}
         <div className="mt-20 sm:mt-24 lg:mt-32 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* LEFT: Quote Mark + Mission Statement */}
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.2 }}
+            variants={fadeInOut}
+            className="flex flex-col items-center lg:items-start text-center lg:text-left"
+          >
             <Image src={qouteIcon.src} width={40} height={40} alt="comma" />
 
-            {/* Mission Text */}
             <p
               className="font-primary text-2xl  lg:text-[36px]  
              text-black font-medium leading-[1.25] lg:mt-10 mt-6 max-w-[520px]"
             >
-              My mission is to build innovative digital experiences and create impactful solutions through technology.
+              {aboutSection.mission}
             </p>
-          </div>
+          </motion.div>
 
-          <div
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.15 }}
+            variants={fadeInOut}
             className="relative w-full h-[260px] 
             lg:h-[380px] flex items-center justify-center"
           >
@@ -189,7 +177,7 @@ const About = () => {
                 className="object-cover p-1"
               />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
