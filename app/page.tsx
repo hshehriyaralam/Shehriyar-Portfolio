@@ -1,7 +1,10 @@
+import Footer from "@/components/layout/footer";
 import About from "@/components/sections/about";
+import Career from "@/components/sections/career";
 import Hero from "@/components/sections/hero";
 import Projects from "@/components/sections/projects";
 import SocialNetworks from "@/components/sections/socials";
+import Testimonials from "@/components/sections/testimonials";
 
 export default function Home() {
   return (
@@ -10,6 +13,9 @@ export default function Home() {
       <About />
       <Projects />
       <SocialNetworks />
+      <Career />
+      <Testimonials />
+      <Footer />
     </div>
   );
 }

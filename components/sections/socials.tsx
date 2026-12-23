@@ -21,7 +21,7 @@ const socialLinks: SocialLink[] = [
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="w-5 h-5 sm:w-6 sm:h-6"
+        className="w-6 h-6 "
       >
         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
@@ -75,9 +75,11 @@ const SocialNetworks = () => {
     }),
   };
 
+
+
   return (
-    <section className="w-full max-w-full bg-white py-16 sm:py-20 lg:py-28 px-4 sm:px-6  overflow-hidden">
-      <div className="max-w-[92%] xl:max-w-[88%] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+    <section className="w-full max-w-full bg-white py-16  lg:py-28 lg:px-8  overflow-hidden">
+      <div className="max-w-[100%] mx-auto grid grid-cols-1 lg:grid-cols-2   gap-10 lg:gap-16 items-start">
         
         {/* ================= LEFT SIDE: Header ================= */}
         <motion.div
@@ -87,19 +89,19 @@ const SocialNetworks = () => {
           viewport={{ once: true, amount: 0.3 }}
           custom={0}
           variants={fadeUp}
-          className="flex flex-col items-center lg:items-start text-center lg:text-left"
+          className="flex flex-col   items-center lg:items-start text-center lg:text-left"
         >
           <span className="bg-[#F1F2F4] text-neutral-700 font-primary text-base sm:text-lg font-medium px-5 py-1.5 rounded-full shadow-sm">
             Social Networks
           </span>
 
-          <h2 className="font-primary text-black font-medium text-4xl  lg:text-[60px] leading-tight tracking-tight mt-4">
+          <h2 className="font-primary text-black font-medium text-4xl  lg:text-[50px] leading-tight tracking-tight mt-4">
             Where to Find Me
           </h2>
         </motion.div>
 
         {/* ================= RIGHT SIDE: Links List ================= */}
-        <div className="w-full flex flex-col">
+        <div className="w-full flex flex-col  lg:px-10  px-6">
           {socialLinks.map((item, index) => (
             <motion.a
               key={item.id}
@@ -124,7 +126,8 @@ const SocialNetworks = () => {
                 </span>
 
                 {/* Platform Name */}
-                <span className="font-primary font-medium text-black text-xl sm:text-2xl lg:text-[30px] leading-none">
+                <span className="font-primary font-medium text-black hover:text-black/80
+                text-xl  lg:text-[30px] leading-none">
                   {item.name}
                 </span>
               </div>
@@ -136,7 +139,7 @@ const SocialNetworks = () => {
                 height="24"
                 viewBox="0 0 24 24"
                 fill="none"
-                className="w-5 h-5 sm:w-6 sm:h-6 text-black shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
+                className="w-7 h-7  text-black shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
               >
                 <path
                   d="M5 12H19M19 12L13 6M19 12L13 18"
