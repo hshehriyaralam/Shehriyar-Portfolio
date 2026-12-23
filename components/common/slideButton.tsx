@@ -62,7 +62,8 @@ const SlideButton = ({
       onMouseLeave={() => setHovered(false)}
       style={{ "--btn-bg": bgColor } as React.CSSProperties}
       className="group relative w-55 h-13 rounded-full flex items-center 
-      justify-between px-3 cursor-pointer overflow-hidden bg-[var(--btn-bg)] hover:bg-[var(--btn-bg)] transition-colors duration-500 ease-in-out"
+      justify-between px-4 cursor-pointer overflow-hidden
+       bg-[var(--btn-bg)] hover:bg-[var(--btn-bg)] transition-colors duration-500 ease-in-out"
     >
       {/* Text (static) */}
       <div>

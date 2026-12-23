@@ -14,7 +14,7 @@ const socialLinks: SocialLink[] = [
   {
     id: 1,
     name: "Linkedin",
-    url: "https://linkedin.com",
+    url: "https://www.linkedin.com/in/shehriyar-alam-4178642bb",
     bgColor: "#0A66C2",
     icon: (
       <svg
@@ -30,7 +30,7 @@ const socialLinks: SocialLink[] = [
   {
     id: 2,
     name: "Facebook",
-    url: "https://facebook.com",
+    url: "https://www.facebook.com/profile.php?id=61569177115589",
     bgColor: "#1877F2",
     icon: (
       <svg
@@ -46,7 +46,7 @@ const socialLinks: SocialLink[] = [
   {
     id: 3,
     name: "X/Twitter",
-    url: "https://x.com",
+    url: "https://x.com/shehriyar__alam",
     bgColor: "#000000",
     icon: (
       <svg

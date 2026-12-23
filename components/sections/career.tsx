@@ -1,9 +1,13 @@
 "use client";
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, type Variants } from "framer-motion";
+import { AnimatePresence, motion, useScroll, type Variants } from "framer-motion";
 import SlideButton from "../common/slideButton";
 import shortCicle from "@/public/images/ellipse-17.png";
+import XeverseLogo from "@/public/image/xeverse_logo.jpg";
+import expLetterImg1 from "@/public/image/Internship_Completion.jpg";
+import expLetterImg2 from "@/public/image/Junior_Software_Engineer_Experience.jpg";
+import Link from "next/link";
 
 type CareerItem = {
   id: number;
@@ -11,65 +15,42 @@ type CareerItem = {
   company: string;
   startYear: string;
   endYear: string;
-  logo: React.ReactNode;
+  logo: any;
+  experienceLetterImage?: any;
+  experienceLetterLabel?: string;
+  experienceLetterLink?: string;
 };
 
 const careerData: CareerItem[] = [
   {
     id: 1,
-    role: "Co-Founder, CEO",
-    company: "Beeza",
-    startYear: "2025",
-    endYear: "Now",
-    logo: (
-      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#E60023] flex items-center justify-center">
-        <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor">
-          <path d="M12 2l2.4 5.6L20 6l-2.8 5.2L22 14l-6 1.2L14 21l-4-4-4 4 1.8-5.8L2 14l4.8-2.8L4 6l5.6 1.6L12 2z" />
-        </svg>
-      </div>
-    ),
+    role: "Software Engineer Intern",
+    company: "Xeverse",
+    startYear: "March 2026",
+    endYear: "May 2026",
+    logo: XeverseLogo,
+    experienceLetterImage: expLetterImg1,
+    experienceLetterLabel: "Experience Letter",
+    experienceLetterLink: "#",
   },
   {
     id: 2,
-    role: "Founder, CEO",
-    company: "Close AI",
-    startYear: "2024",
-    endYear: "2025",
-    logo: (
-      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-[2.5px] border-neutral-800 flex items-center justify-center bg-neutral-100">
-        <div className="w-4 h-2 border-2 border-neutral-800 rounded-full border-t-transparent rotate-45" />
-      </div>
-    ),
-  },
-  {
-    id: 3,
-    role: "Founder",
-    company: "Arrana",
-    startYear: "2020",
-    endYear: "2024",
-    logo: (
-      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1D4ED8] flex items-center justify-center text-[7px] font-bold text-white">
-        LOGO
-      </div>
-    ),
-  },
-  {
-    id: 4,
-    role: "Co-Founder",
-    company: "Terracota",
-    startYear: "2019",
-    endYear: "2020",
-    logo: (
-      <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center">
-        <span className="absolute w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#38BDF8] -translate-x-1.5" />
-        <span className="absolute w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#F97316] translate-x-1.5 mix-blend-multiply" />
-      </div>
-    ),
+    role: "Junior Software Engineer",
+    company: "Xeverse",
+    startYear: "April 2026",
+    endYear: "Nov 2026",
+    logo: XeverseLogo,
+    experienceLetterImage: expLetterImg2,
+    experienceLetterLabel: "Experience Letter",
+    experienceLetterLink: "#",
   },
 ];
 
+const getImgSrc = (img: any) => (typeof img === "string" ? img : img?.src);
+
 const Career = () => {
   const timelineRef = useRef<HTMLDivElement>(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -122,7 +103,7 @@ const Career = () => {
             className="hidden lg:block origin-top absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[2px] bg-neutral-800"
           />
 
-          <div className="flex flex-col gap-7 lg:gap-16 relative z-10">
+          <div className="flex flex-col gap-7 lg:gap-14 relative z-10">
             {careerData.map((item, index) => {
               const isLeft = index % 2 === 0;
 
@@ -142,19 +123,18 @@ const Career = () => {
                     viewport={{ once: true, amount: 0.25 }}
                     custom={index + 1}
                     variants={fadeUp}
-                    className={`w-full lg:w-[calc(50%-3rem)] bg-white rounded-[24px] px-6 py-7 sm:px-8 sm:py-8 lg:px-9 lg:py-8 shadow-sm hover:shadow-md transition-shadow duration-300 ${
+                    className={`w-full lg:w-[calc(50%-2.75rem)] bg-white rounded-[22px] px-5 py-6 sm:px-7 sm:py-6 shadow-sm hover:shadow-md transition-shadow duration-300 ${
                       isLeft ? "lg:mr-auto" : "lg:ml-auto"
                     }`}
                   >
-                    <div className="flex flex-col lg:flex-row items-center justify-between gap-5 lg:gap-4 text-center lg:text-left">
+                    {/* Card Inner: Mobile = Column Centered, Desktop = Row */}
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 sm:gap-4 text-center sm:text-left">
                       
-                      {/* Logo + Text */}
-                      <div className="flex flex-col lg:flex-row items-center gap-4 sm:gap-5">
+                      {/* Left Section: Logo + Role/Company + Dates Under Company */}
+                      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
                         
-                        {/* Ring + Static Logo */}
-                        <div className="relative w-[80px] h-[80px] sm:w-[92px] sm:h-[92px] flex items-center justify-center shrink-0">
-                          
-                          {/* Sirf ring rotate hogi | Speed Control: duration kam = fast, zyada = slow */}
+                        {/* Rotating Ring + Logo */}
+                        <div className="relative w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 sm:mt-1">
                           <motion.div
                             animate={{ rotate: 360 }}
                             transition={{
@@ -167,34 +147,68 @@ const Career = () => {
                             <Image
                               src={shortCicle.src}
                               alt="ring"
-                              width={100}
-                              height={100}
+                              width={90}
+                              height={90}
                               className="w-full h-full object-contain"
                             />
                           </motion.div>
 
-                          {/* Static Logo Circle */}
                           <div className="relative z-10 w-[72%] h-[72%] rounded-full bg-[#d9dbe0] flex items-center justify-center overflow-hidden">
-                            {item.logo}
+                            <Image
+                              src={getImgSrc(item.logo)}
+                              alt={item.company}
+                              fill
+                              className="object-cover"
+                            />
                           </div>
                         </div>
 
-                        <div>
-                          <h3 className="font-primary font-medium text-black text-xl sm:text-[24px] lg:text-[26px] leading-snug">
+                        {/* Role + Company + Dates */}
+                        <div className="min-w-0 flex flex-col items-center sm:items-start">
+                          <h3 className="font-primary font-medium text-black text-base sm:text-lg lg:text-[20px] leading-snug">
                             {item.role}
                           </h3>
-                          <p className="font-primary text-neutral-500 text-sm sm:text-base mt-1">
+                          <p className="font-primary text-neutral-500 text-xs sm:text-sm mt-0.5">
                             {item.company}
                           </p>
+
+                          {/* Dates under Company */}
+                          <div className="mt-1.5 flex items-center justify-center sm:justify-start gap-1.5 font-primary font-medium text-black text-xs sm:text-sm lg:text-base whitespace-nowrap">
+                            <span>{item.startYear}</span>
+                            <span className="text-neutral-400">→</span>
+                            <span>{item.endYear}</span>
+                          </div>
                         </div>
                       </div>
 
-                      {/* Years */}
-                      <div className="font-primary font-medium text-black text-base sm:text-lg lg:text-[21px] whitespace-nowrap">
-                        {item.startYear}{" "}
-                        <span className="inline-block mx-1 text-neutral-500">→</span>{" "}
-                        {item.endYear}
-                      </div>
+                      {/* Right / Bottom Section: Certification / Experience Letter Image */}
+                      {item.experienceLetterImage && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedImage(getImgSrc(item.experienceLetterImage))
+                          }
+                          className="group/doc flex flex-col items-center sm:items-end gap-1.5 cursor-pointer shrink-0 sm:pt-1"
+                        >
+                          <div className="relative w-28 h-20 sm:w-32 sm:h-[88px] rounded-lg overflow-hidden border border-neutral-200 bg-neutral-100 shadow-sm transition-transform duration-200 group-hover/doc:scale-105 group-hover/doc:shadow-md">
+                            <Image
+                              src={getImgSrc(item.experienceLetterImage)}
+                              alt={item.experienceLetterLabel || "Experience Letter"}
+                              fill
+                              className="object-cover"
+                            />
+                            <div className="absolute inset-0 bg-black/0 group-hover/doc:bg-black/15 transition-colors flex items-center justify-center">
+                              <span className="opacity-0 group-hover/doc:opacity-100 text-white text-[11px] font-primary bg-black/60 px-2 py-0.5 rounded-full transition-opacity">
+                                View
+                              </span>
+                            </div>
+                          </div>
+                          <span className="font-primary text-xs text-neutral-600 group-hover/doc:text-black font-medium">
+                            {item.experienceLetterLabel || "Experience Letter"}
+                          </span>
+                        </button>
+                      )}
+
                     </div>
                   </motion.div>
                 </div>
@@ -212,15 +226,58 @@ const Career = () => {
           variants={fadeUp}
           className="mt-12 sm:mt-16 flex justify-center"
         >
-          <SlideButton
-            text="View Full Career"
-            bgColor="#000000"
-            textColor="#FFFFFF"
-            arrowBg="#FFFFFF"
-            arrowColor="#000000"
-          />
+          <Link
+            target="_blank"
+            href={"https://www.linkedin.com/in/shehriyar-alam-4178642bb"}
+          >
+            <SlideButton
+              text="View Full Career"
+              bgColor="#000000"
+              textColor="#FFFFFF"
+              arrowBg="#FFFFFF"
+              arrowColor="#000000"
+            />
+          </Link>
         </motion.div>
       </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImage(null)}
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.85, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-[92vw] max-h-[88vh] bg-white rounded-xl overflow-hidden shadow-2xl cursor-default"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedImage(null)}
+                className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center text-xl leading-none cursor-pointer transition-colors"
+                aria-label="Close modal"
+              >
+                ×
+              </button>
+
+              <Image
+                src={selectedImage}
+                alt="Preview"
+                className="block max-w-[92vw] max-h-[88vh] w-auto h-auto object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </section>
   );
 };

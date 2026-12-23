@@ -7,6 +7,11 @@ import projectImae from "@/public/images/project-image-l8a5hwcez-2.png";
 import projectImaeOther from "@/public/images/project-other-fhlnnbs44.png";
 import circle from "@/public/images/ellipse.png";
 
+import projectOne from "@/public/image/IntelliBlog-circle.svg";
+import projectTwo from "@/public/image/MoneyMinder-circle.svg";
+import projectThree from "@/public/image/projectThree.png";
+
+
 // ================= TYPES =================
 type Tag = {
   label: string;
@@ -32,33 +37,50 @@ type OtherProject = {
   link?: string;
 };
 
-// ================= DATA ARRAYS =================
 const featuredProjects: FeaturedProject[] = [
   {
     id: 1,
-    title: "Reliable Center",
-    category: "Childcare Center",
-    year: "2026",
-    image: projectImae,
+    title: "IntelliBlog",
+    category: "AI Blog Application",
+    year: "Full-stack AI blog platform with admin panel, AI-assisted writing, auto-summaries, AI image generation, and multi-language chat.",
+    image: projectOne,
     cardBg: "#FFFFFF",
     tags: [
-      { label: "Entrepreneur", bgColor: "#F3F3F3", textColor: "#111111" },
-      { label: "Investor", bgColor: "#9FB6C6", textColor: "#FFFFFF" },
+      { label: "Next.js", bgColor: "#F3F3F3", textColor: "#111111" },
+      { label: "TypeScript", bgColor: "#9FB6C6", textColor: "#FFFFFF" },
+      { label: "MongoDB", bgColor: "#DFF25E", textColor: "#111111" },
+      { label: "Gemini AI", bgColor: "#9B6B9E", textColor: "#FFFFFF" },
     ],
-    link: "#",
+    link: "https://intelli-blog-ai-blog-application.vercel.app/",
   },
   {
     id: 2,
-    title: "Lumina Auto",
-    category: "Auto Center",
-    year: "2025",
-    image: projectImae,
+    title: "MoneyMinder",
+    category: "Financial Transaction Tracker",
+    year: "Track income and expenses with category-wise insights, OAuth authentication, and a clean responsive dashboard.",
+    image: projectTwo,
     cardBg: "#F1F2F4",
     tags: [
-      { label: "Investor", bgColor: "#8DA6B8", textColor: "#FFFFFF" },
-      { label: "Business Partner", bgColor: "#9B6B9E", textColor: "#FFFFFF" },
+      { label: "MERN Stack", bgColor: "#8DA6B8", textColor: "#FFFFFF" },
+      { label: "Shadcn UI", bgColor: "#F3F3F3", textColor: "#111111" },
+      { label: "OAuth", bgColor: "#DFF25E", textColor: "#111111" },
+      { label: "Cloudinary", bgColor: "#9B6B9E", textColor: "#FFFFFF" },
     ],
-    link: "#",
+    link: "https://money-minder-puce.vercel.app/",
+  },
+  {
+    id: 3,
+    title: "Foot Locker",
+    category: "Shoes E-Commerce Application",
+    year: "Dynamic shoe store with product filters, cart, order placement, user authentication, and an admin panel.",
+    image: projectThree,
+    cardBg: "#F1F2F4",
+    tags: [
+      { label: "Full Stack", bgColor: "#8DA6B8", textColor: "#FFFFFF" },
+      { label: "Supabase", bgColor: "#9B6B9E", textColor: "#FFFFFF" },
+      { label: "E-Commerce", bgColor: "#F3F3F3", textColor: "#111111" },
+    ],
+    link: "https://foot-locker.vercel.app/",
   },
 ];
 
@@ -92,7 +114,6 @@ const otherProjects: OtherProject[] = [
 const getImgSrc = (img: any) => (typeof img === "string" ? img : img?.src);
 
 const Projects = () => {
-  // Typed Variants (fixes TypeScript ease error)
   const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: (i: number = 0) => ({
@@ -223,7 +244,7 @@ const Projects = () => {
       </div>
 
       {/* ================= OTHER PROJECTS (INFINITE SLIDER) ================= */}
-      <div className="mt-20 sm:mt-28 lg:mt-32">
+      {/* <div className="mt-20 sm:mt-28 lg:mt-32">
         <motion.h3
           initial="hidden"
           whileInView="visible"
@@ -234,7 +255,6 @@ const Projects = () => {
           Other projects
         </motion.h3>
 
-        {/* Marquee Wrapper */}
         <div className="relative w-full overflow-hidden mt-8 sm:mt-12 py-2">
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
@@ -257,10 +277,10 @@ const Projects = () => {
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                {/* Subtle overlay */}
+
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300" />
                 
-                {/* Title */}
+
                 <div className="absolute bottom-4 left-4 right-4 z-10">
                   <p className="font-primary text-white font-medium text-lg sm:text-xl drop-shadow-md">
                     {item.title}
@@ -270,7 +290,7 @@ const Projects = () => {
             ))}
           </motion.div>
         </div>
-      </div>
+      </div> */}
 
     </DottedBackground>
   );
