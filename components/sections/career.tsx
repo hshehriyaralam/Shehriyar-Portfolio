@@ -34,7 +34,7 @@ const Career = () => {
   };
 
   return (
-    <section className="relative w-full max-w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 overflow-hidden">
+    <section id="career" className="relative w-full max-w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 overflow-hidden">
       <div className="max-w-[95%] xl:max-w-[88%] mx-auto">
         
         <motion.div

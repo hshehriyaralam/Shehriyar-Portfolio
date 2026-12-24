@@ -17,7 +17,7 @@ const SocialNetworks = () => {
     }),
   };
   return (
-    <section className="w-full max-w-full bg-white py-16  lg:py-28 lg:px-8  overflow-hidden">
+    <section id="socials" className="w-full max-w-full bg-white py-16  lg:py-28 lg:px-8  overflow-hidden">
       <div className="max-w-[100%] mx-auto grid grid-cols-1 lg:grid-cols-2   gap-10 lg:gap-16 items-start">
         <motion.div
           initial="hidden"

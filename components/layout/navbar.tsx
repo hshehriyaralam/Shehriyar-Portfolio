@@ -73,17 +73,19 @@ export default function Navbar() {
           />
         </button>
 
-        <div className="hidden md:flex items-center gap-20  mx-15">
-          <ul className="flex items-center gap-6 md:gap-8  ">
+        <div className="hidden md:flex items-center gap-4 lg:gap-12">
+          <ul className="flex items-center gap-3 lg:gap-6">
             {navigationData.links.map((link) => (
               <motion.li
-                key={link}
+                key={link.href}
                 initial="rest"
                 animate="rest"
                 whileHover="hover"
-                className="group flex items-center gap-2   text-xl font-medium font-primary cursor-pointer"
+                className="group flex items-center gap-1.5 text-sm lg:text-xl font-medium font-primary cursor-pointer"
               >
-                <RollingText text={link} />
+                <a href={link.href} aria-label={`Go to ${link.label} section`}>
+                  <RollingText text={link.label} />
+                </a>
 
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -109,9 +111,11 @@ export default function Navbar() {
             initial="rest"
             animate="rest"
             whileHover="hover"
-            className="group flex items-center gap-2  text-xl font-medium font-primary cursor-pointer"
+            className="group flex items-center gap-1.5 text-sm lg:text-xl font-medium font-primary cursor-pointer"
           >
-            <RollingText text={navigationData.contactLabel} />
+            <a href={navigationData.contactHref}>
+              <RollingText text={navigationData.contactLabel} />
+            </a>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="11.036"
@@ -141,9 +145,15 @@ export default function Navbar() {
             transition={{ duration: 0.35, ease: "easeOut" }}
             className="md:hidden mt-4 flex flex-col items-center justify-center  bg-white relative z-40"
           >
-            {[...navigationData.links, navigationData.contactLabel].map((link) => (
+            {[
+              ...navigationData.links,
+              {
+                label: navigationData.contactLabel,
+                href: navigationData.contactHref,
+              },
+            ].map((link) => (
               <motion.div
-                key={link}
+                key={link.href}
                 initial="rest"
                 animate="rest"
                 whileHover="hover"
@@ -151,7 +161,9 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="group text-[20px] font-medium font-primary text-black cursor-pointer text-center"
               >
-                <RollingText text={link} />
+                <a href={link.href}>
+                  <RollingText text={link.label} />
+                </a>
               </motion.div>
             ))}
           </motion.div>

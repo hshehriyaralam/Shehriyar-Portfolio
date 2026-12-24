@@ -335,8 +335,15 @@ export const footerData = {
 
 export const navigationData = {
   name: heroData.nameLines[0],
-  links: ["About", "Projects", "Career", "Blog"],
-  contactLabel: "Contacts",
+  links: [
+    { label: "About", href: "#about" },
+    { label: "Projects", href: "#projects" },
+    { label: "Career", href: "#career" },
+    { label: "Education", href: "#education" },
+    { label: "Certifications", href: "#certifications" },
+  ],
+  contactLabel: "Contact",
+  contactHref: "#contact",
 };
 
 export const aboutSection = {

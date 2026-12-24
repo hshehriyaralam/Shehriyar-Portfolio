@@ -31,7 +31,7 @@ const About = () => {
   };
 
   return (
-    <section className="w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 md:px-12 overflow-hidden">
+    <section id="about" className="w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 md:px-12 overflow-hidden">
       <div className="max-w-[100%]  mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="flex  flex-col lg:items-start items-center">

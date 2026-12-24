@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, type Variants } from "framer-motion";
 import circle from "@/public/images/ellipse-17.png";
+import DottedBackground from "@/components/common/dottedBackground";
 import { educationData, educationSection } from "@/components/data/data";
 import type { EducationItem, ImageSource } from "@/types/section";
 
@@ -33,14 +34,20 @@ const EducationCard = ({ item }: { item: EducationItem }) => {
   return (
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
       <div className="relative w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0">
+        <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+        className="absolute inset-0"
+        >
         <Image
           src={circle}
           alt=""
           aria-hidden="true"
           width={90}
           height={90}
-          className="absolute inset-0 w-full h-full object-contain"
+          className="w-full h-full object-contain brightness-75"
         />
+        </motion.div>
         <div className="relative z-10 w-[72%] h-[72%] rounded-full bg-[#d9dbe0] flex items-center justify-center overflow-hidden text-neutral-700">
           {item.logo ? (
             <Image
@@ -156,7 +163,11 @@ const Education = () => {
   });
 
   return (
-    <section className="relative w-full max-w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 overflow-hidden font-primary">
+    <DottedBackground
+      invert
+      className="w-full bg-[#222121] text-white"
+    >
+    <section id="education" className="relative w-full max-w-full py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 overflow-hidden font-primary">
       <div className="max-w-[95%] xl:max-w-[88%] mx-auto">
         <motion.div
           initial="hidden"
@@ -165,13 +176,13 @@ const Education = () => {
           variants={fadeUp}
           className="flex flex-col items-center text-center"
         >
-          <span className="bg-white text-neutral-700 font-primary text-sm sm:text-base font-medium px-5 py-1.5 rounded-full shadow-sm">
+          <span className="bg-[#C6C7C9] text-black font-primary text-sm sm:text-base font-medium px-5 py-1.5 rounded-full shadow-sm">
             {educationSection.label}
           </span>
-          <h2 className="font-primary text-black/80 font-semibold text-4xl sm:text-5xl lg:text-[60px] leading-tight tracking-tight mt-4">
+          <h2 className="font-primary text-white font-semibold text-4xl sm:text-5xl lg:text-[60px] leading-tight tracking-tight mt-4">
             {educationSection.heading}
           </h2>
-          <p className="font-primary text-base lg:text-xl text-neutral-700 mt-4 max-w-[420px] leading-relaxed">
+          <p className="font-primary text-base lg:text-xl text-neutral-300 mt-4 max-w-[420px] leading-relaxed">
             {educationSection.description}
           </p>
         </motion.div>
@@ -179,10 +190,10 @@ const Education = () => {
         <div ref={timelineRef} className="relative mt-14 sm:mt-16 lg:mt-24">
           {educationData.length > 0 ? (
             <>
-              <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-neutral-300" />
+              <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[1.5px] bg-neutral-600" />
               <motion.div
                 style={{ scaleY: scrollYProgress }}
-                className="hidden lg:block origin-top absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[2px] bg-neutral-800"
+                className="hidden lg:block origin-top absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[2px] bg-neutral-200"
               />
               <div className="flex flex-col gap-7 lg:gap-14 relative z-10">
                 {educationData.map((item, index) => (
@@ -192,7 +203,7 @@ const Education = () => {
                       whileInView={{ scale: 1, opacity: 1 }}
                       viewport={{ once: true, amount: 0.5 }}
                       transition={{ duration: 0.35, delay: 0.15 }}
-                      className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-neutral-700 z-20"
+                      className="hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-neutral-300 z-20"
                     />
                     <motion.div
                       initial="hidden"
@@ -218,6 +229,7 @@ const Education = () => {
         </div>
       </div>
     </section>
+    </DottedBackground>
   );
 };
 

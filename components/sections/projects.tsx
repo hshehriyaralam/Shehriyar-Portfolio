@@ -133,7 +133,7 @@ const Projects = () => {
       invert
       className="bg-black w-full max-w-full py-16 sm:py-20 lg:py-28"
     >
-      <div className="max-w-[100%] xl:max-w-[88%] mx-auto px-4 sm:px-6 xl:px-0 flex flex-col items-center text-center">
+      <div id="projects" className="max-w-[100%] xl:max-w-[88%] mx-auto px-4 sm:px-6 xl:px-0 flex flex-col items-center text-center">
         <motion.div
           initial="hidden"
           whileInView="visible"

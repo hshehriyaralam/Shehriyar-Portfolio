@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
+import DottedBackground from "@/components/common/dottedBackground";
+import circle from "@/public/images/ellipse-17.png";
 import {
   certificationData,
   certificationSection,
@@ -26,7 +28,8 @@ const getImgSrc = (image: ImageSource) =>
   typeof image === "string" ? image : image.src;
 
 const Certifications = () => (
-  <section className="w-full bg-[#F1F2F4] py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 font-primary">
+  <DottedBackground className="w-full bg-[#F1F2F4]">
+  <section id="certifications" className="w-full py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 font-primary">
     <div className="max-w-[95%] xl:max-w-[88%] mx-auto">
       <motion.div
         initial="hidden"
@@ -59,18 +62,34 @@ const Certifications = () => (
               className="rounded-[22px] bg-white p-5 sm:p-7 shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="flex items-center gap-3">
-                <div className="relative w-12 h-12 rounded-full bg-[#F1F2F4] overflow-hidden flex items-center justify-center shrink-0 text-neutral-700 font-medium">
+                <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={circle}
+                      alt=""
+                      aria-hidden="true"
+                      width={56}
+                      height={56}
+                      className="w-full h-full object-contain brightness-75"
+                    />
+                  </motion.div>
+                  <div className="relative w-10 h-10 rounded-full bg-[#F1F2F4] overflow-hidden flex items-center justify-center text-neutral-700 font-medium">
                   {item.issuingOrganizationLogo ? (
                     <Image
                       src={getImgSrc(item.issuingOrganizationLogo)}
-                      alt={`${item.issuingOrganization} logo placeholder`}
+                      alt={`${item.issuingOrganization} logo`}
                       fill
-                      sizes="48px"
+                      sizes="40px"
                       className="object-contain p-1"
                     />
                   ) : (
                     item.issuingOrganization.charAt(0)
                   )}
+                  </div>
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-primary font-medium text-black text-lg sm:text-xl leading-snug">
@@ -170,6 +189,7 @@ const Certifications = () => (
       )}
     </div>
   </section>
+  </DottedBackground>
 );
 
 export default Certifications;

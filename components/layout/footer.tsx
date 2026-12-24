@@ -23,7 +23,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full overflow-hidden">
+    <footer id="contact" className="w-full overflow-hidden">
       <DottedBackground
         invert
         className="w-full bg-[#222121] text-white py-16  lg:py-18 px-10 overflow-hidden"
