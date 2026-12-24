@@ -323,11 +323,16 @@ export const footerData = {
   formFields: [
     { name: "name", type: "text", placeholder: "Your Name *", required: true },
     { name: "email", type: "email", placeholder: "Your Email *", required: true },
-    { name: "phone", type: "tel", placeholder: "Your Phone", required: false },
     {
-      name: "message",
+      name: "phone",
+      type: "tel",
+      placeholder: "Your Phone Number",
+      required: false,
+    },
+    {
+      name: "description",
       type: "textarea",
-      placeholder: "Your message *",
+      placeholder: "Description *",
       required: true,
     },
   ] as const,

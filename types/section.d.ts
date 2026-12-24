@@ -108,6 +108,7 @@ export type SlideButtonProps = {
   textColor: string;
   arrowColor: string;
   arrowBg: string;
+  type?: "button" | "submit" | "reset";
 };
 
 export type HeadingsProps = {

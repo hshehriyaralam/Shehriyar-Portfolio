@@ -4,12 +4,32 @@ import { motion, type Transition, type Variants } from "framer-motion";
 import { Button } from "../ui/button";
 import type { SlideButtonProps } from "@/types/section";
 
+const ArrowSvg = ({ color }: { color: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17.556"
+    height="14.728"
+    fill="none"
+    overflow="visible"
+  >
+    <path
+      d="M 15.556 6.364 L 0 6.364 M 9.192 0 L 15.556 6.364 L 9.192 12.728"
+      fill="transparent"
+      strokeWidth="2"
+      stroke={color}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 const SlideButton = ({
   text,
   bgColor,
   textColor,
   arrowColor,
   arrowBg,
+  type = "button",
 }: SlideButtonProps) => {
   const [hovered, setHovered] = useState(false);
 
@@ -31,28 +51,9 @@ const SlideButton = ({
     hover: { x: 0, opacity: 1 },
   };
 
-  // Reusable arrow SVG
-  const ArrowSvg = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="17.556"
-      height="14.728"
-      fill="none"
-      overflow="visible"
-    >
-      <path
-        d="M 15.556 6.364 L 0 6.364 M 9.192 0 L 15.556 6.364 L 9.192 12.728"
-        fill="transparent"
-        strokeWidth="2"
-        stroke={arrowColor}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-
   return (
     <Button
+      type={type}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{ "--btn-bg": bgColor } as React.CSSProperties}
@@ -85,7 +86,7 @@ const SlideButton = ({
             animate={hovered ? "hover" : "rest"}
             transition={fastTransition}
           >
-            <ArrowSvg />
+            <ArrowSvg color={arrowColor} />
           </motion.span>
 
           {/* Duplicate Arrow (rolls in from left) */}
@@ -95,7 +96,7 @@ const SlideButton = ({
             animate={hovered ? "hover" : "rest"}
             transition={fastTransition}
           >
-            <ArrowSvg />
+            <ArrowSvg color={arrowColor} />
           </motion.span>
 
         </span>
