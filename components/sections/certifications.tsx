@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import DottedBackground from "@/components/common/dottedBackground";
 import circle from "@/public/images/ellipse-17.png";
 import {
@@ -27,7 +27,10 @@ const fadeUp: Variants = {
 const getImgSrc = (image: ImageSource) =>
   typeof image === "string" ? image : image.src;
 
-const Certifications = () => (
+const Certifications = () => {
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
+  return (
   <DottedBackground className="w-full bg-[#F1F2F4]">
   <section id="certifications" className="w-full py-16 sm:py-20 lg:py-28 px-4 sm:px-6 md:px-12 font-primary">
     <div className="max-w-[95%] xl:max-w-[88%] mx-auto">
@@ -64,8 +67,19 @@ const Certifications = () => (
               <div className="flex items-center gap-3">
                 <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
                   <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+                    whileInView={
+                      shouldReduceMotion ? undefined : { rotate: 360 }
+                    }
+                    viewport={{ amount: 0.15 }}
+                    transition={
+                      shouldReduceMotion
+                        ? undefined
+                        : {
+                            repeat: Infinity,
+                            ease: "linear",
+                            duration: 10,
+                          }
+                    }
                     className="absolute inset-0"
                   >
                     <Image
@@ -190,6 +204,7 @@ const Certifications = () => (
     </div>
   </section>
   </DottedBackground>
-);
+  );
+};
 
 export default Certifications;

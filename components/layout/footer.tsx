@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useForm } from "react-hook-form";
 
 import DottedBackground from "../common/dottedBackground";
@@ -26,6 +26,7 @@ type FormValues = {
 };
 
 const Footer = () => {
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const [status, setStatus] = useState("");
 
   const {
@@ -145,12 +146,19 @@ const Footer = () => {
               >
                 <div className="relative w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] flex items-center justify-center mb-4 shrink-0">
                   <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      repeat: Infinity,
-                      ease: "linear",
-                      duration: 25,
-                    }}
+                    whileInView={
+                      shouldReduceMotion ? undefined : { rotate: 360 }
+                    }
+                    viewport={{ amount: 0.15 }}
+                    transition={
+                      shouldReduceMotion
+                        ? undefined
+                        : {
+                            repeat: Infinity,
+                            ease: "linear",
+                            duration: 10,
+                          }
+                    }
                     className="absolute inset-0 w-full h-full pointer-events-none select-none flex items-center justify-center"
                   >
                     <Image

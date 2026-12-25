@@ -4,10 +4,11 @@ import type {
   CertificationItem,
   EducationItem,
   FeaturedProject,
+  HeroData,
   Testimonial,
 } from "@/types/section";
-import IntelliBlogImage from "@/public/image/IntelliBlog-circle.svg";
-import MoneyMinderImage from "@/public/image/MoneyMinder-circle.svg";
+import IntelliBlogImage from "@/public/image/IntelliBlog-circle.webp";
+import MoneyMinderImage from "@/public/image/MoneyMinder-circle.webp";
 import FootLockerImage from "@/public/image/projectThree.png";
 import XeverseLogo from "@/public/image/xeverse_logo.jpg";
 import InternshipLetter from "@/public/image/Internship_Completion.jpg";
@@ -17,23 +18,25 @@ import VULogo from "@/public/education/VU-logo.png";
 import MetaLogo from "@/public/certification/Meta-logo.png";
 import HRLogo from "@/public/certification/hacker-rand-logo.png";
 
-export const heroData = {
+export const heroData: HeroData = {
   name: "Shehriyar Alam",
   nameLines: ["Shehriyar", "Alam"],
   description:
     "I build businesses and help entrepreneurs grow theirs through strong strategy, practical insights, and real-world experience.",
-  connectLabel: "Let's connect",
+  hireLabel: "Hire Me",
+  resumeLabel: "Download Resume",
+  resumeHref: "/resume.pdf",
   skills: [
     {
-      label: "Full Stack Developer",
+      label: "Full Stack Development",
       className: "top-[0%] right-[24%] bg-[#9FB6C6] text-white",
     },
     {
-      label: "Frontend Development",
+      label: "Workflow Automation",
       className: "top-[18%] left-[4%] sm:left-[8%] bg-[#F3F3F3] text-black shadow-md",
     },
     {
-      label: "Backend Development",
+        label: "AI Integration",
       className: "bottom-[4%] sm:bottom-[5%] left-[20%] bg-[#DFF25E] text-black",
     },
     {
@@ -121,7 +124,7 @@ export const careerData: CareerItem[] = [
     id: 2,
     role: "Junior Software Engineer",
     company: "Xeverse",
-    startYear: "April 2026",
+    startYear: "June 2026",
     endYear: "Nov 2026",
     logo: XeverseLogo,
     experienceLetterImage: EngineerLetter,
@@ -311,13 +314,13 @@ export const socialLinks: {
 export const footerData = {
   label: "Contact Me",
   heading: "Ways to Connect",
-  email: "hello@shehriyar.com",
+  email: "hshehriyaralam@gmail.com",
   messageLabel: "Message Me:",
   sendMessageLabel: "Send Message",
   skills: [
-    { label: "Full Stack Developer", bg: "#F3F3F3", text: "#000000" },
-    { label: "Frontend Development", bg: "#9FB6C6", text: "#FFFFFF" },
-    { label: "Backend Development", bg: "#DFF25E", text: "#000000" },
+    { label: "Full Stack Development", bg: "#F3F3F3", text: "#000000" },
+    { label: "Workflow Automation", bg: "#9FB6C6", text: "#FFFFFF" },
+    { label: "AI Integration", bg: "#DFF25E", text: "#000000" },
     { label: "Problem Solver", bg: "#9B6B9E", text: "#FFFFFF" },
   ],
   formFields: [

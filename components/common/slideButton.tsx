@@ -30,6 +30,8 @@ const SlideButton = ({
   arrowColor,
   arrowBg,
   type = "button",
+  href,
+  download,
 }: SlideButtonProps) => {
   const [hovered, setHovered] = useState(false);
 
@@ -51,16 +53,12 @@ const SlideButton = ({
     hover: { x: 0, opacity: 1 },
   };
 
-  return (
-    <Button
-      type={type}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{ "--btn-bg": bgColor } as React.CSSProperties}
-      className="group relative w-55 h-13 rounded-full flex items-center 
+  const buttonClassName = `group relative w-55 h-13 rounded-full flex items-center
       justify-between px-4 cursor-pointer overflow-hidden
-       bg-[var(--btn-bg)] hover:bg-[var(--btn-bg)] transition-colors duration-500 ease-in-out"
-    >
+       bg-[var(--btn-bg)] hover:bg-[var(--btn-bg)] transition-colors duration-500 ease-in-out`;
+  const buttonStyle = { "--btn-bg": bgColor } as React.CSSProperties;
+  const buttonContent = (
+    <>
       {/* Text (static) */}
       <div>
         <p
@@ -101,6 +99,33 @@ const SlideButton = ({
 
         </span>
       </div>
+    </>
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        download={download}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        style={buttonStyle}
+        className={buttonClassName}
+      >
+        {buttonContent}
+      </a>
+    );
+  }
+
+  return (
+    <Button
+      type={type}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={buttonStyle}
+      className={buttonClassName}
+    >
+      {buttonContent}
     </Button>
   );
 };

@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   motion,
   useScroll,
+  useReducedMotion,
   useTransform,
   type MotionValue,
   type Variants,
@@ -21,6 +22,7 @@ type ProjectCardProps = {
   count: number;
   scrollProgress: MotionValue<number>;
   variants: Variants;
+  shouldReduceMotion: boolean;
 };
 
 const ProjectCard = ({
@@ -29,19 +31,20 @@ const ProjectCard = ({
   count,
   scrollProgress,
   variants,
+  shouldReduceMotion,
 }: ProjectCardProps) => {
   const start = index / count;
   const end = Math.min((index + 2) / count, 1);
   const scale = useTransform(scrollProgress, [start, end], [
     1,
-    index < count - 1 ? 0.9 : 1,
+    !shouldReduceMotion && index < count - 1 ? 0.9 : 1,
   ]);
 
   return (
     <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView={shouldReduceMotion ? undefined : "visible"}
+      viewport={{ once: true }}
       custom={index + 1}
       variants={variants}
       style={{
@@ -68,8 +71,13 @@ const ProjectCard = ({
         <div className="w-full lg:w-[40%] flex items-center justify-center relative order-2 my-2 lg:my-0">
           <div className="relative flex items-center justify-center w-[230px] h-[230px] sm:w-[300px] sm:h-[300px] lg:w-[340px] lg:h-[340px]">
             <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, ease: "linear", duration: 30 }}
+              whileInView={shouldReduceMotion ? undefined : { rotate: 360 }}
+              viewport={{ amount: 0.15 }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : { repeat: Infinity, ease: "linear", duration: 30 }
+              }
               className="absolute inset-0 w-full h-full pointer-events-none select-none flex items-center justify-center"
             >
               <Image
@@ -77,6 +85,7 @@ const ProjectCard = ({
                 alt="Circle Ring"
                 width={400}
                 height={400}
+                sizes="(max-width: 639px) 230px, (max-width: 1023px) 300px, 340px"
                 className="w-full h-full object-contain"
               />
             </motion.div>
@@ -86,6 +95,7 @@ const ProjectCard = ({
                 src={getImgSrc(project.image)}
                 alt={project.title}
                 fill
+                sizes="(max-width: 639px) 190px, (max-width: 1023px) 250px, 295px"
                 className="object-cover"
               />
             </div>
@@ -110,6 +120,7 @@ const ProjectCard = ({
 
 const Projects = () => {
   const projectStackRef = React.useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({
     target: projectStackRef,
     offset: ["start start", "end end"],
@@ -135,9 +146,9 @@ const Projects = () => {
     >
       <div id="projects" className="max-w-[100%] xl:max-w-[88%] mx-auto px-4 sm:px-6 xl:px-0 flex flex-col items-center text-center">
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView={shouldReduceMotion ? undefined : "visible"}
+          viewport={{ once: true }}
           custom={0}
           variants={fadeUp}
           className="flex flex-col items-center"
@@ -169,6 +180,7 @@ const Projects = () => {
             count={featuredProjects.length}
             scrollProgress={scrollYProgress}
             variants={fadeUp}
+            shouldReduceMotion={shouldReduceMotion}
           />
         ))}
       </div>

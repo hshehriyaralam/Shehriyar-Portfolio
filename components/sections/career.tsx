@@ -1,7 +1,13 @@
 "use client";
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, type Variants } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  type Variants,
+} from "framer-motion";
 import SlideButton from "../common/slideButton";
 import shortCicle from "@/public/images/ellipse-17.png";
 import Link from "next/link";
@@ -12,6 +18,7 @@ const getImgSrc = (img: ImageSource) =>
   typeof img === "string" ? img : img.src;
 
 const Career = () => {
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const timelineRef = useRef<HTMLDivElement>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -92,12 +99,19 @@ const Career = () => {
                       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
                         <div className="relative w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0 sm:mt-1">
                           <motion.div
-                            animate={{ rotate: 360 }}
-                            transition={{
-                              repeat: Infinity,
-                              ease: "linear",
-                              duration: 20,
-                            }}
+                            whileInView={
+                              shouldReduceMotion ? undefined : { rotate: 360 }
+                            }
+                            viewport={{ amount: 0.15 }}
+                            transition={
+                              shouldReduceMotion
+                                ? undefined
+                                : {
+                                    repeat: Infinity,
+                                    ease: "linear",
+                                    duration: 10,
+                                  }
+                            }
                             className="absolute inset-0 w-full h-full pointer-events-none select-none flex items-center justify-center"
                           >
                             <Image

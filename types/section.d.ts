@@ -3,6 +3,21 @@ import type { CSSProperties, ReactNode } from "react";
 
 export type ImageSource = string | StaticImageData;
 
+export type HeroSkill = {
+  label: string;
+  className: string;
+};
+
+export type HeroData = {
+  name: string;
+  nameLines: string[];
+  description: string;
+  hireLabel: string;
+  resumeLabel: string;
+  resumeHref: string;
+  skills: HeroSkill[];
+};
+
 export type AccordionItem = {
   id: number;
   number: string;
@@ -109,6 +124,8 @@ export type SlideButtonProps = {
   arrowColor: string;
   arrowBg: string;
   type?: "button" | "submit" | "reset";
+  href?: string;
+  download?: boolean | string;
 };
 
 export type HeadingsProps = {
@@ -126,6 +143,7 @@ export type DottedBackgroundProps = {
 
 export type RollingTextProps = {
   text: string;
+  shouldReduceMotion: boolean;
 };
 
 export type FooterChip = {

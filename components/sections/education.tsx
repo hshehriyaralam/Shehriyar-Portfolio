@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useScroll, type Variants } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  type Variants,
+} from "framer-motion";
 import circle from "@/public/images/ellipse-17.png";
 import DottedBackground from "@/components/common/dottedBackground";
 import { educationData, educationSection } from "@/components/data/data";
@@ -25,6 +30,7 @@ const getImgSrc = (image: ImageSource) =>
   typeof image === "string" ? image : image.src;
 
 const EducationCard = ({ item }: { item: EducationItem }) => {
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const title = item.institution || item.qualification;
   const subtitle = item.institution
     ? [item.qualification, item.fieldOfStudy].filter(Boolean).join(", ")
@@ -35,9 +41,16 @@ const EducationCard = ({ item }: { item: EducationItem }) => {
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
       <div className="relative w-[68px] h-[68px] sm:w-[76px] sm:h-[76px] flex items-center justify-center shrink-0">
         <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
-        className="absolute inset-0"
+          whileInView={
+            shouldReduceMotion ? undefined : { rotate: 360 }
+          }
+          viewport={{ amount: 0.15 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { repeat: Infinity, ease: "linear", duration: 10 }
+          }
+          className="absolute inset-0"
         >
         <Image
           src={circle}
