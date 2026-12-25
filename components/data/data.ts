@@ -15,6 +15,8 @@ import InternshipLetter from "@/public/image/Internship_Completion.jpg";
 import EngineerLetter from "@/public/image/Junior_Software_Engineer_Experience.jpg";
 import SMITLogo from "@/public/education/SMIT-logo.png";
 import VULogo from "@/public/education/VU-logo.png";
+import HackerRankCertificate from "@/public/certification/hacker-rank.png";
+import MetaCertificate from "@/public/certification/Meta-Frontend-Development.jpg";
 import MetaLogo from "@/public/certification/Meta-logo.png";
 import HRLogo from "@/public/certification/hacker-rand-logo.png";
 
@@ -195,7 +197,7 @@ export const certificationData: CertificationItem[] = [
     id: 1,
     name: "Frontend Developer (React)",
     issuingOrganization: "HackerRank",
-    certificateImage: "/certification/hacker-rank.png",
+    certificateImage: HackerRankCertificate,
     issuingOrganizationLogo: HRLogo,
     issueDate: "Oct 2026",
     credentialId: "CBIEF3C9B932",
@@ -206,7 +208,7 @@ export const certificationData: CertificationItem[] = [
     id: 2,
     name: "Introduction to Front-End Development",
     issuingOrganization: "Meta",
-    certificateImage: "/certification/Meta-Frontend-Development.jpg",
+    certificateImage: MetaCertificate,
     issuingOrganizationLogo: MetaLogo,
     issueDate: "Nov 2026",
     credentialId: "TGLBJIX0HA3A",
