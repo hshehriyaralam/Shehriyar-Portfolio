@@ -168,9 +168,7 @@ export default function Navbar() {
             }
             className="md:hidden mt-3 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl"
           >
-            <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              Quick links
-            </p>
+         
             <ul className="space-y-1">
               {navigationData.links.map((link, index) => (
                 <motion.li
@@ -188,12 +186,6 @@ export default function Navbar() {
                       text={link.label}
                       shouldReduceMotion={shouldReduceMotion}
                     />
-                    <span
-                      aria-hidden="true"
-                      className="text-xs font-medium tracking-widest text-neutral-400"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                   </a>
                 </motion.li>
               ))}
